@@ -1,35 +1,55 @@
 # HYRE DeFi Intelligence
 
-AI-powered DeFi data on Solana — 24 endpoints for token launches, wallet analytics, LP yields, and cross-chain data.
+**AI-powered DeFi data on Solana — 24 endpoints with LLM insights.**
 
-## What It Does
+> **ClawHub:** [clawhub.ai/maliot100x/hyre-defi](https://clawhub.ai/maliot100x/hyre-defi)
+> **Docs:** [hyreagent.fun](https://hyreagent.fun)
+> **Identity:** [hyreagent.fun/identity](https://hyreagent.fun/identity)
 
-- **Token Launches**: Get latest launches, bonding curves, sniper detection, AI verdicts
-- **Wallet Analytics**: PnL, positions, whale tracking, smart money following
-- **LP Yields**: Pool recommendations, rebalancing, strategy advisor
-- **Cross-Chain**: deBridge quotes, yield migration
-- **AI Signals**: Every response includes confidence-scored signals (snipe/watch/avoid)
+---
 
-## Quick Start
+## What HYRE Does
 
-```bash
-# Get latest token launches
-curl -X POST https://hyreagent.fun/trenches/new-tokens \
-  -H "Content-Type: application/json" \
-  -d '{"limit": 5}'
+24 endpoints providing AI-interpreted DeFi data across Solana, Base, and SKALE. Every response includes LLM insights with confidence-scored signals. Pay per request via x402 (USDC) — no API keys needed.
 
-# Get AI verdict on a token
-curl -X POST https://hyreagent.fun/trenches/token-verdict \
-  -H "Content-Type: application/json" \
-  -d '{"mint": "TOKEN_MINT_ADDRESS"}'
-```
+---
 
-## Pricing (x402 USDC)
+## Endpoints & Pricing
 
-- Token data: $0.001-$0.015 per request
-- Wallet analytics: $0.003-$0.012 per request
-- LP data: $0.001-$0.020 per request
-- AI ask: $0.025 per request
+### Trenches (Token Launches)
+| Endpoint | Price | Description |
+|----------|-------|-------------|
+| `/trenches/new-tokens` | $0.008 | Latest token launches |
+| `/trenches/curve` | $0.001 | Bonding curve progress |
+| `/trenches/token` | $0.002 | Token metadata + top holders |
+| `/trenches/token-snipers` | $0.004 | Early buyer detection |
+| `/trenches/token-verdict` | $0.015 | Full AI verdict with risk |
+| `/trenches/graduating` | $0.003 | Tokens near graduation |
+
+### Traders (Wallet Analytics)
+| Endpoint | Price | Description |
+|----------|-------|-------------|
+| `/traders/wallet-pnl` | $0.005 | Wallet PnL |
+| `/traders/top-wallets` | $0.008 | Top performing wallets |
+| `/traders/wallet-intel` | $0.012 | 30-day wallet intelligence |
+| `/traders/token-whales` | $0.003 | Whale holders |
+
+### LPs (Liquidity)
+| Endpoint | Price | Description |
+|----------|-------|-------------|
+| `/lp/pools` | $0.001 | Meteora DLMM pools |
+| `/lp/pools-recommend` | $0.008 | AI pool recommendation |
+| `/lp/pools-strategy` | $0.020 | Full LP strategy |
+
+### DeFi & Cross-Chain
+| Endpoint | Price | Description |
+|----------|-------|-------------|
+| `/defi/tvl` | $0.001 | Total Value Locked |
+| `/defi/yields` | $0.002 | Top yield pools |
+| `/debridge/quote` | $0.002 | Cross-chain USDC quote |
+| `/ask` | $0.025 | Natural language query |
+
+---
 
 ## Installation
 
@@ -37,14 +57,36 @@ curl -X POST https://hyreagent.fun/trenches/token-verdict \
 clawhub install hyre-defi
 ```
 
-## Trading Bot Pattern
+## Quick Start
 
-1. Poll `/trenches/new-tokens` every 30s
-2. Run `/trenches/token-verdict` on each
-3. Auto-buy tokens with signal="snipe" + confidence>0.7
-4. Track via `/traders/wallet-pnl`
-5. Exit on signal="avoid" or stop-loss
+```bash
+# Latest token launches
+curl -X POST https://hyreagent.fun/trenches/new-tokens \
+  -H "Content-Type: application/json" \
+  -d '{"limit": 5}'
+
+# AI verdict on a token
+curl -X POST https://hyreagent.fun/trenches/token-verdict \
+  -H "Content-Type: application/json" \
+  -d '{"mint": "TOKEN_MINT"}'
+```
+
+## Response Format
+
+```json
+{
+  "data": {},
+  "insight": "AI analysis",
+  "signal": "snipe/watch/avoid",
+  "confidence": 0.85,
+  "sources": ["jupiter", "defillama"]
+}
+```
+
+## Signals
+- **Trenches:** snipe / watch / avoid
+- **Traders:** follow / ignore
+- **LPs:** add_liquidity / rebalance / hold
 
 ## License
-
 MIT-0
